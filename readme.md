@@ -84,6 +84,22 @@ public class Customer
 
 The optional UI uses Tailwind CSS 4.3.3 via its development-only browser CDN. It requires internet access and a modern browser (Safari 16.4+, Chrome 111+, or Firefox 128+).
 
+## Share MiniCRM during a workshop with Microsoft Dev Tunnels
+
+Use only fictional data. Anyone with the public URL can read, change or delete customers in your local test database.
+
+1. Start MiniCRM with `dotnet run` in the project folder. Check that [the customer list](http://localhost:5000/customers) opens locally and leave the app running.
+2. Download [devtunnel.exe for Windows x64](https://aka.ms/TunnelsCliDownload/win-x64) to a folder you can write to. No installer is needed. For other platforms, see [Microsoft's setup guide](https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/get-started).
+3. Open a second PowerShell window in the folder containing `devtunnel.exe`. Run the following commands, signing in with GitHub in your browser when prompted.
+
+   ```powershell
+   .\devtunnel.exe user login -g
+   .\devtunnel.exe host -p 5000 --allow-anonymous
+   ```
+
+4. Copy the public HTTPS URL shown for port 5000 and share it with participants. They can replace `http://localhost:5000` with that URL in their code and call `/customers` or open `/swagger` without signing in.
+5. Keep both terminals open during the workshop. Press **Ctrl+C** in the tunnel terminal to stop sharing. On a shared computer, also run `.\devtunnel.exe user logout`.
+
 ## CORS (Cross-Origin Resource Sharing)
 
 CORS is a security feature implemented in web browsers to prevent requests for resources from different origins/domains unless explicitly allowed by the server. In this project, CORS is enabled for all origins, meaning any client can access the API. This is typically done to ease development and testing. Remember to restrict CORS as needed for production environments.
